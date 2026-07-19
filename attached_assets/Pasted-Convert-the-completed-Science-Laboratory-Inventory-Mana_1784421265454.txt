@@ -1,0 +1,119 @@
+Convert the completed Science Laboratory Inventory Management System into a Professional Progressive Web App (PWA).
+
+IMPORTANT:
+Do NOT rebuild the project.
+Keep all existing features.
+Do NOT remove any functionality.
+Do NOT modify the database.
+Only upgrade the existing system into an installable mobile application.
+
+Requirements:
+
+GENERAL
+- The application must be installable on Android using "Add to Home Screen".
+- The application should look and behave like a native Android application.
+- Hide the browser address bar when opened.
+- Full-screen mode.
+- Responsive on all Android phones.
+- Fast loading.
+- Smooth animations.
+
+APP BRANDING
+- App Name:
+Science Laboratory Inventory System
+
+- Short Name:
+Automated Online Inventory System 
+
+- Display the school logo as:
+  • App Icon
+  • Splash Screen
+  • Loading Screen
+
+- Blue and White professional theme.
+
+BARCODE SCANNER (MOST IMPORTANT)
+
+The barcode scanner MUST remain fully functional.
+
+Requirements:
+
+- Automatically request camera permission.
+- Automatically use the rear camera.
+- No black screen.
+- Live camera preview.
+- Fast barcode detection.
+- Automatically fill the barcode field.
+- Automatically retrieve the correct inventory item.
+- Support:
+  • Code 128
+  • Code 39
+  • EAN-13
+  • EAN-8
+  • UPC-A
+  • UPC-E
+
+- Stop camera correctly after scanning.
+- Retry Scan button.
+- Flashlight button if supported.
+
+OFFLINE SUPPORT
+
+- Cache static assets.
+- Load previously visited pages quickly.
+- Keep the interface usable even if the connection is temporarily unavailable.
+
+RESPONSIVE DESIGN
+
+Optimize every page:
+
+- Dashboard
+- Inventory
+- Borrow
+- Return
+- Reports
+- Notifications
+- Settings
+
+Remove:
+- Horizontal scrolling
+- Overlapping cards
+- Broken layouts
+- Blank spaces
+
+Make the design modern and professional.
+
+PERFORMANCE
+
+- Optimize images.
+- Optimize loading.
+- Optimize database requests.
+- Fix memory leaks.
+- Remove unused code.
+
+SECURITY
+
+- Secure login session.
+- Protect routes.
+- Validate forms.
+- Prevent duplicate submissions.
+
+FINAL TEST
+
+Before completing, verify:
+
+✓ Login works.
+✓ Dashboard works.
+✓ Inventory works.
+✓ Barcode Generation works.
+✓ Barcode Scanner works on Android.
+✓ Borrow works.
+✓ Return works.
+✓ Reports work.
+✓ Notifications work.
+✓ Responsive layout works.
+✓ No runtime errors.
+✓ No console errors.
+✓ No TypeScript errors.
+
+Finally, generate a complete PWA with a valid manifest.json, service worker, install prompt, app icons, splash screen, and full "Add to Home Screen" support.

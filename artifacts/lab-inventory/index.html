@@ -2,20 +2,57 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Science Lab Inventory System</title>
-    <meta name="description" content="Science Lab Inventory System — built on Replit. Update this description to reflect the app." />
+
+    <!-- Viewport: no user-scale, covers entire screen on Android -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+
+    <!-- Primary meta -->
+    <title>Science Laboratory Inventory System</title>
+    <meta
+      name="description"
+      content="Science Laboratory Inventory Management System — manage equipment borrowing, returns, and stock levels."
+    />
     <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="Science Lab Inventory System" />
-    <meta property="og:description" content="Science Lab Inventory System — built on Replit. Update this description to reflect the app." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Science Lab Inventory System" />
-    <meta name="twitter:description" content="Science Lab Inventory System — built on Replit. Update this description to reflect the app." />
+
+    <!-- PWA / Theme -->
+    <meta name="theme-color" content="#1565C0" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="Lab Inventory" />
+
+    <!-- iOS PWA -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Lab Inventory" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+
+    <!-- Splash screens for common iOS sizes (generated from icon + bg colour) -->
+    <!-- Android generates splash automatically from manifest -->
+
+    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png" />
+
+    <!-- Manifest injected by vite-plugin-pwa -->
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Science Laboratory Inventory System" />
+    <meta
+      property="og:description"
+      content="Science Laboratory Inventory Management System"
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <div id="root"></div>

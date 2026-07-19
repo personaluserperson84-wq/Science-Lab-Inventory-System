@@ -16,6 +16,7 @@ import Return from '@/pages/Return';
 import History from '@/pages/History';
 import Settings from '@/pages/Settings';
 import { AppShell } from '@/components/layout/AppShell';
+import { InstallPrompt } from '@/components/InstallPrompt';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -84,6 +85,7 @@ function App() {
             <Router />
           </WouterRouter>
           <Toaster />
+          <InstallPrompt />
         </TooltipProvider>
       </QueryClientProvider>
     </ThemeProvider>
