@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Science Lab Inventory System"
+version = "1.0.0"
+id = "artifacts/lab-inventory"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25581
+
+[services.development]
+run = "pnpm --filter @workspace/lab-inventory run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/lab-inventory", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/lab-inventory/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25581"
+BASE_PATH = "/"

@@ -1,0 +1,4 @@
+- [React Query 4xx retry fix](react-query-4xx-retry.md) — Must disable retry on 4xx or session 401 causes blank page (login never renders)
+- [Session table manual creation](session-table.md) — connect-pg-simple createTableIfMissing doesn't always fire; create the "session" table explicitly via SQL before first run
+- [Barcode + item code pattern](barcode-pattern.md) — Items inserted with TEMP codes, then updated to real codes using the returned SERIAL id
+- [BarcodeScanner robust pattern](barcode-scanner-pattern.md) — getUserMedia first, then decodeFromStream; OverconstrainedError retries with {video:true} not "default" deviceId

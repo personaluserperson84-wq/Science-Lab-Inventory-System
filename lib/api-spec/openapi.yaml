@@ -3,20 +3,36 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Science Laboratory Inventory Management System API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication operations
+  - name: items
+    description: Inventory item operations
+  - name: categories
+    description: Category operations
+  - name: borrows
+    description: Borrow transaction operations
+  - name: returns
+    description: Return transaction operations
+  - name: transactions
+    description: Transaction history operations
+  - name: dashboard
+    description: Dashboard stats and charts
+  - name: settings
+    description: System settings
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +40,530 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  # Auth
+  /auth/session:
+    get:
+      operationId: getSession
+      tags: [auth]
+      summary: Get current session
+      responses:
+        "200":
+          description: Session info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Session"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginInput"
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Session"
+        "401":
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Logout
+      responses:
+        "200":
+          description: Logged out
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /auth/change-password:
+    post:
+      operationId: changePassword
+      tags: [auth]
+      summary: Change password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangePasswordInput"
+      responses:
+        "200":
+          description: Password changed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  # Settings
+  /settings:
+    get:
+      operationId: getSettings
+      tags: [settings]
+      summary: Get system settings (school name, logo)
+      responses:
+        "200":
+          description: Settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Settings"
+    patch:
+      operationId: updateSettings
+      tags: [settings]
+      summary: Update system settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SettingsInput"
+      responses:
+        "200":
+          description: Updated settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Settings"
+
+  # Categories
+  /categories:
+    get:
+      operationId: getCategories
+      tags: [categories]
+      summary: List all categories
+      responses:
+        "200":
+          description: List of categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Category"
+    post:
+      operationId: createCategory
+      tags: [categories]
+      summary: Create a category
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CategoryInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Category"
+
+  /categories/{id}:
+    delete:
+      operationId: deleteCategory
+      tags: [categories]
+      summary: Delete a category
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  # Items
+  /items:
+    get:
+      operationId: getItems
+      tags: [items]
+      summary: List inventory items
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: sortBy
+          in: query
+          schema:
+            type: string
+        - name: sortOrder
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Item"
+    post:
+      operationId: createItem
+      tags: [items]
+      summary: Create inventory item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ItemInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Item"
+
+  /items/{id}:
+    get:
+      operationId: getItem
+      tags: [items]
+      summary: Get item by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Item"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateItem
+      tags: [items]
+      summary: Update inventory item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ItemUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Item"
+    delete:
+      operationId: deleteItem
+      tags: [items]
+      summary: Delete inventory item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /items/barcode/{barcode}:
+    get:
+      operationId: getItemByBarcode
+      tags: [items]
+      summary: Get item by barcode
+      parameters:
+        - name: barcode
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Item"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  # Borrows
+  /borrows:
+    get:
+      operationId: getBorrows
+      tags: [borrows]
+      summary: List borrow transactions
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: from
+          in: query
+          schema:
+            type: string
+        - name: to
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of borrows
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Borrow"
+    post:
+      operationId: createBorrow
+      tags: [borrows]
+      summary: Create borrow transaction (deducts stock)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BorrowInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Borrow"
+        "400":
+          description: Insufficient stock or invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /borrows/{id}:
+    get:
+      operationId: getBorrow
+      tags: [borrows]
+      summary: Get borrow by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Borrow
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Borrow"
+
+  # Returns
+  /returns:
+    get:
+      operationId: getReturns
+      tags: [returns]
+      summary: List return transactions
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: from
+          in: query
+          schema:
+            type: string
+        - name: to
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of returns
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Return"
+    post:
+      operationId: createReturn
+      tags: [returns]
+      summary: Create return transaction (updates stock)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReturnInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Return"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  # Transactions
+  /transactions:
+    get:
+      operationId: getTransactions
+      tags: [transactions]
+      summary: Get full transaction history
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: type
+          in: query
+          schema:
+            type: string
+        - name: from
+          in: query
+          schema:
+            type: string
+        - name: to
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Transaction history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Transaction"
+
+  # Dashboard
+  /dashboard/stats:
+    get:
+      operationId: getDashboardStats
+      tags: [dashboard]
+      summary: Get dashboard summary statistics
+      responses:
+        "200":
+          description: Dashboard statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  /dashboard/recent-transactions:
+    get:
+      operationId: getDashboardRecentTransactions
+      tags: [dashboard]
+      summary: Get recent transactions for dashboard
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Recent transactions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Transaction"
+
+  /dashboard/charts:
+    get:
+      operationId: getDashboardCharts
+      tags: [dashboard]
+      summary: Get chart data for dashboard
+      responses:
+        "200":
+          description: Chart data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChartData"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +571,340 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
+
+    MessageResponse:
+      type: object
+      properties:
+        message:
+          type: string
+      required: [message]
+
+    Session:
+      type: object
+      properties:
+        authenticated:
+          type: boolean
+        username:
+          type: string
+      required: [authenticated]
+
+    LoginInput:
+      type: object
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+      required: [username, password]
+
+    ChangePasswordInput:
+      type: object
+      properties:
+        currentPassword:
+          type: string
+        newPassword:
+          type: string
+      required: [currentPassword, newPassword]
+
+    Settings:
+      type: object
+      properties:
+        id:
+          type: integer
+        schoolName:
+          type: string
+        logoUrl:
+          type: ["string", "null"]
+        adminUsername:
+          type: string
+      required: [id, schoolName, adminUsername]
+
+    SettingsInput:
+      type: object
+      properties:
+        schoolName:
+          type: string
+        logoUrl:
+          type: ["string", "null"]
+        adminUsername:
+          type: string
+
+    Category:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        createdAt:
+          type: string
+      required: [id, name, createdAt]
+
+    CategoryInput:
+      type: object
+      properties:
+        name:
+          type: string
+      required: [name]
+
+    Item:
+      type: object
+      properties:
+        id:
+          type: integer
+        itemCode:
+          type: string
+        barcode:
+          type: string
+        name:
+          type: string
+        category:
+          type: string
+        description:
+          type: ["string", "null"]
+        quantity:
+          type: integer
+        availableStock:
+          type: integer
+        unit:
+          type: string
+        storageLocation:
+          type: ["string", "null"]
+        status:
+          type: string
+        dateAdded:
+          type: string
+        updatedAt:
+          type: string
+      required:
+        [id, itemCode, barcode, name, category, quantity, availableStock, unit, status, dateAdded, updatedAt]
+
+    ItemInput:
+      type: object
+      properties:
+        name:
+          type: string
+        category:
+          type: string
+        description:
+          type: string
+        quantity:
+          type: integer
+        unit:
+          type: string
+        storageLocation:
+          type: string
+        status:
+          type: string
+      required: [name, category, quantity, unit]
+
+    ItemUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        category:
+          type: string
+        description:
+          type: string
+        quantity:
+          type: integer
+        unit:
+          type: string
+        storageLocation:
+          type: string
+        status:
+          type: string
+
+    Borrow:
+      type: object
+      properties:
+        id:
+          type: integer
+        borrowCode:
+          type: string
+        borrowerName:
+          type: string
+        studentId:
+          type: string
+        gradeSection:
+          type: string
+        teacher:
+          type: string
+        subject:
+          type: string
+        itemId:
+          type: integer
+        itemName:
+          type: string
+        itemBarcode:
+          type: string
+        quantity:
+          type: integer
+        borrowDate:
+          type: string
+        dueDate:
+          type: string
+        returnDate:
+          type: ["string", "null"]
+        status:
+          type: string
+        remarks:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+      required:
+        [id, borrowCode, borrowerName, studentId, gradeSection, teacher, subject, itemId, itemName, itemBarcode, quantity, borrowDate, dueDate, status, createdAt]
+
+    BorrowInput:
+      type: object
+      properties:
+        borrowerName:
+          type: string
+        studentId:
+          type: string
+        gradeSection:
+          type: string
+        teacher:
+          type: string
+        subject:
+          type: string
+        itemId:
+          type: integer
+        quantity:
+          type: integer
+        borrowDate:
+          type: string
+        dueDate:
+          type: string
+        remarks:
+          type: string
+      required: [borrowerName, studentId, gradeSection, teacher, subject, itemId, quantity, borrowDate, dueDate]
+
+    Return:
+      type: object
+      properties:
+        id:
+          type: integer
+        returnCode:
+          type: string
+        borrowId:
+          type: integer
+        borrowCode:
+          type: string
+        borrowerName:
+          type: string
+        itemId:
+          type: integer
+        itemName:
+          type: string
+        itemBarcode:
+          type: string
+        quantityReturned:
+          type: integer
+        returnDate:
+          type: string
+        condition:
+          type: string
+        remarks:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+      required:
+        [id, returnCode, borrowId, borrowCode, borrowerName, itemId, itemName, itemBarcode, quantityReturned, returnDate, condition, createdAt]
+
+    ReturnInput:
+      type: object
+      properties:
+        borrowId:
+          type: integer
+        quantityReturned:
+          type: integer
+        returnDate:
+          type: string
+        condition:
+          type: string
+        remarks:
+          type: string
+      required: [borrowId, quantityReturned, returnDate, condition]
+
+    Transaction:
+      type: object
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+        referenceCode:
+          type: string
+        borrowerName:
+          type: string
+        itemName:
+          type: string
+        itemBarcode:
+          type: string
+        quantity:
+          type: integer
+        date:
+          type: string
+        status:
+          type: string
+        details:
+          type: ["string", "null"]
+      required: [id, type, referenceCode, borrowerName, itemName, itemBarcode, quantity, date, status]
+
+    DashboardStats:
+      type: object
+      properties:
+        totalItems:
+          type: integer
+        availableItems:
+          type: integer
+        borrowedItems:
+          type: integer
+        returnedItems:
+          type: integer
+        damagedItems:
+          type: integer
+        lostItems:
+          type: integer
+        lowStockItems:
+          type: integer
+        overdueItems:
+          type: integer
+      required:
+        [totalItems, availableItems, borrowedItems, returnedItems, damagedItems, lostItems, lowStockItems, overdueItems]
+
+    ChartDataPoint:
+      type: object
+      properties:
+        label:
+          type: string
+        value:
+          type: integer
+      required: [label, value]
+
+    ChartData:
+      type: object
+      properties:
+        borrowsByMonth:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChartDataPoint"
+        itemsByCategory:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChartDataPoint"
+        stockStatus:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChartDataPoint"
+      required: [borrowsByMonth, itemsByCategory, stockStatus]
